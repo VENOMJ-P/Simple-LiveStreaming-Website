@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Stream</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      video {
+        width: 100%;
+        max-width: 640px;
+        height: auto;
+        border: 1px solid #ccc;
+      }
+      .controls {
+        margin-top: 10px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .info {
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f0f0f0;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Live Stream to RTMP</h1>
+    <div>
+      <video id="user-video" autoplay muted></video>
+      <div class="controls">
+        <button id="start-btn">Start Streaming</button>
+        <button id="stop-btn" disabled>Stop Streaming</button>
+      </div>
+    </div>
+    <div class="info">
+      <h3>How to View Stream:</h3>
+      <p><strong>VLC Media Player:</strong></p>
+      <ol>
+        <li>Open VLC</li>
+        <li>Go to Media → Open Network Stream</li>
+        <li>Enter: <code>rtmp://127.0.0.1:1935/live/test</code></li>
+        <li>Click Play</li>
+      </ol>
+      <p><strong>FFplay:</strong></p>
+      <code>ffplay rtmp://127.0.0.1:1935/live/test</code>
+    </div>
+
+    <script src="http://127.0.0.1:3000/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
